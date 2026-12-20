@@ -9,6 +9,24 @@ export class Rheostat {
     this.selected = false;
   }
 
+  contains(px, py) {
+    return (
+      px >= this.x &&
+      px <= this.x + this.w &&
+      py >= this.y &&
+      py <= this.y + this.h
+    );
+  }
+
+  adjust(delta) {
+    this.resistance = Math.min(10, Math.max(1, this.resistance + delta));
+  }
+
+  // conveyor speed: lower resistance = faster
+  get speed() {
+    return 300 / this.resistance; // pixels per second
+  }
+
   draw(ctx) {
     // body (hearth stone box)
     ctx.fillStyle = this.selected ? "#5a3520" : "#3d2416";
@@ -39,7 +57,7 @@ export class Rheostat {
     ctx.textAlign = "left";
     ctx.fillText("Node " + this.label, this.x + 8, this.y + 18);
 
-    // resistance bar + text
+    // resistance text
     ctx.fillText(this.resistance.toFixed(1) + " Ω", this.x + 8, this.y + this.h - 10);
   }
 }
