@@ -5,8 +5,8 @@ export const Input = {
 
   init(canvas) {
     window.addEventListener("keydown", (e) => {
-      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
-        e.preventDefault(); // page scroll aagama irukka
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "Tab"].includes(e.code)) {
+        e.preventDefault(); // page scroll / focus move aagama irukka
       }
       if (!this.keys[e.code]) this.pressed[e.code] = true;
       this.keys[e.code] = true;
