@@ -1,0 +1,15 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #1a0f0a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+canvas {
+  background: #2b1810;
+  border: 3px solid #ff7a1a;
+  box-shadow: 0 0 25px rgba(255, 122, 26, 0.5);
+}
